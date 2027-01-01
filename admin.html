@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Portfolio Admin Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container section">
+<div class="contact-form">
+<h1>Admin Login</h1>
+<p>Login to manage your portfolio.</p>
+
+<form id="adminLoginForm">
+<div>
+<label for="username">Username</label>
+<input type="text" id="username" name="username" required>
+</div>
+
+<div>
+<label for="password">Password</label>
+<input type="password" id="password" name="password" required>
+</div>
+
+<button type="submit" class="btn primary">Login</button>
+<p id="loginStatus" role="status"></p>
+</form>
+</div>
+</main>
+
+<script>
+const form=document.getElementById("adminLoginForm");
+
+form.addEventListener("submit",async function(event){
+event.preventDefault();
+
+const username=document.getElementById("username").value;
+const password=document.getElementById("password").value;
+const status=document.getElementById("loginStatus");
+
+try{
+const response=await fetch("http://127.0.0.1:5000/api/admin/login",{
+method:"POST",
+credentials:"include",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({username,password})
+});
+
+const result=await response.json();
+
+if(!response.ok){
+throw new Error(result.message);
+}
+
+status.textContent="Login successful!";
+window.location.href="dashboard.html";
+
+}catch(error){
+status.textContent=error.message||"Login failed.";
+}
+});
+</script>
+</body>
+</html>

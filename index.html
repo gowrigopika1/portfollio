@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Personal developer portfolio showcasing AI, machine learning, programming skills and projects.">
+<meta name="theme-color" content="#0b1120">
+<title>My Developer Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+<nav class="navbar">
+<a href="#home" class="logo">
+Dev<span>Portfolio.</span>
+</a>
+
+<button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#certificates">Certificates</a>
+<a href="#achievements">Achievements</a>
+<a href="#contact">Contact</a>
+</div>
+
+<button id="themeBtn" type="button" aria-label="Change theme">☀</button>
+</nav>
+</header>
+
+<main>
+
+<section id="home" class="hero container">
+<div class="hero-content">
+<p class="tag">WELCOME TO MY PORTFOLIO</p>
+<h1>Hello, I'm <span id="profileName"></span></h1>
+<h2 id="profileTitle"></h2>
+<p id="profileIntro" class="muted"></p>
+
+<div class="hero-buttons">
+<a href="#projects" class="btn primary">View Projects</a>
+<a href="#contact" class="btn outline">Contact Me</a>
+<a id="resumeBtn" class="btn outline" hidden>Resume</a>
+</div>
+</div>
+
+<div class="profile-area">
+<div id="profileAvatar" class="avatar"></div>
+<p id="profileTagline"></p>
+</div>
+</section>
+
+<section id="about" class="container section">
+<p class="tag">01. INTRODUCTION</p>
+<h2 class="section-title">About <span>Me</span></h2>
+<p id="aboutText" class="about-text"></p>
+
+<div class="stats">
+<div class="stat-card">
+<h3 id="skillCount">0</h3>
+<p>Technical Skills</p>
+</div>
+
+<div class="stat-card">
+<h3 id="projectCount">0</h3>
+<p>Projects</p>
+</div>
+
+<div class="stat-card">
+<h3 id="certificateCount">0</h3>
+<p>Certificates</p>
+</div>
+
+<div class="stat-card">
+<h3 id="achievementCount">0</h3>
+<p>Achievements</p>
+</div>
+</div>
+</section>
+
+<section id="education" class="container section">
+<p class="tag">02. ACADEMIC JOURNEY</p>
+<h2 class="section-title">My <span>Education</span></h2>
+<div id="educationList" class="education-list"></div>
+</section>
+
+<section id="skills" class="container section">
+<p class="tag">03. WHAT I KNOW</p>
+<h2 class="section-title">Technical <span>Skills</span></h2>
+<div id="skillList" class="skill-grid"></div>
+</section>
+
+<section id="projects" class="container section">
+<p class="tag">04. MY WORK</p>
+<h2 class="section-title">Featured <span>Projects</span></h2>
+
+<input
+type="search"
+id="projectSearch"
+placeholder="Search projects or technologies..."
+aria-label="Search projects">
+
+<div id="projectList" class="project-grid"></div>
+</section>
+
+<section id="certificates" class="container section">
+<p class="tag">05. PROFESSIONAL LEARNING</p>
+<h2 class="section-title">My <span>Certificates</span></h2>
+<div id="certificateList" class="certificate-grid"></div>
+</section>
+
+<section id="achievements" class="container section">
+<p class="tag">06. MILESTONES</p>
+<h2 class="section-title">My <span>Achievements</span></h2>
+<div id="achievementList" class="certificate-grid"></div>
+</section>
+
+<section id="contact" class="container section contact">
+<p class="tag">07. GET IN TOUCH</p>
+<h2 class="section-title">Let's <span>Connect</span></h2>
+<p id="contactText" class="muted"></p>
+
+<div id="socialLinks" class="social-links"></div>
+
+<form id="contactForm" class="contact-form">
+<div>
+<label for="contactName">Your Name</label>
+<input type="text" id="contactName" name="name" placeholder="Enter your name" required>
+</div>
+
+<div>
+<label for="contactEmail">Your Email</label>
+<input type="email" id="contactEmail" name="email" placeholder="Enter your email" required>
+</div>
+
+<div>
+<label for="contactMessage">Your Message</label>
+<textarea id="contactMessage" name="message" placeholder="Write your message" rows="5" required></textarea>
+</div>
+
+<button type="submit" class="btn primary">Send Message</button>
+<p id="contactStatus" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+</main>
+
+<footer class="footer">
+<p>© <span id="year"></span> <span id="footerName"></span></p>
+<p>Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

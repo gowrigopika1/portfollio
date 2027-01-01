@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Portfolio Admin Dashboard">
+<title>Portfolio Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container section">
+
+<h1>Admin Dashboard</h1>
+<p>Manage your portfolio projects, skills, education, certificates, achievements and messages.</p>
+
+<div class="stats">
+<div class="stat-card"><h3 id="projectCount">0</h3><p>Total Projects</p></div>
+<div class="stat-card"><h3 id="messageCount">0</h3><p>Contact Messages</p></div>
+<div class="stat-card"><h3 id="skillCount">0</h3><p>Total Skills</p></div>
+<div class="stat-card"><h3 id="certificateCount">0</h3><p>Total Certificates</p></div>
+<div class="stat-card"><h3 id="achievementCount">0</h3><p>Total Achievements</p></div>
+</div>
+
+<section class="section">
+<h2>Edit My Profile</h2>
+<form id="profileForm" class="contact-form">
+<div><label for="profileName">Full Name</label><input id="profileName" name="name" required></div>
+<div><label for="profileTitle">Professional Title</label><input id="profileTitle" name="title" required></div>
+<div><label for="profileTagline">Tagline</label><input id="profileTagline" name="tagline" required></div>
+<div><label for="profileIntro">Introduction</label><textarea id="profileIntro" name="intro" required></textarea></div>
+<div><label for="profileAbout">About</label><textarea id="profileAbout" name="about" required></textarea></div>
+<div><label for="profileEmail">Email</label><input id="profileEmail" name="email" type="email" required></div>
+<div><label for="profileGithub">GitHub URL</label><input id="profileGithub" name="github" type="url"></div>
+<div><label for="profileLinkedin">LinkedIn URL</label><input id="profileLinkedin" name="linkedin" type="url"></div>
+<button type="submit" class="btn primary">Update Profile</button>
+<p id="profileStatus" role="status"></p>
+</form>
+</section>
+
+<section class="section">
+<h2>Manage My Skills</h2>
+<form id="skillForm" class="contact-form">
+<div><label for="skillName">Skill Name</label><input type="text" id="skillName" name="name" required></div>
+<div>
+<label for="skillCategory">Category</label>
+<select id="skillCategory" name="category" required>
+<option value="">Select Category</option>
+<option value="Programming">Programming</option>
+<option value="Web Development">Web Development</option>
+<option value="AI & ML">AI & ML</option>
+<option value="Tools">Tools</option>
+<option value="Database">Database</option>
+</select>
+</div>
+<button type="submit" class="btn primary">Add Skill</button>
+<p id="skillStatus" role="status"></p>
+</form>
+<h3>My Skills</h3>
+<div id="adminSkillsList" class="project-grid"></div>
+</section>
+
+<section class="section">
+<h2>Education Management</h2>
+<form id="educationForm" class="contact-form">
+<div><label for="educationDegree">Degree</label><input type="text" id="educationDegree" name="degree" required></div>
+<div><label for="educationInstitution">Institution</label><input type="text" id="educationInstitution" name="institution" required></div>
+<div><label for="educationPeriod">Study Period</label><input type="text" id="educationPeriod" name="period" required></div>
+<div><label for="educationDescription">Description</label><textarea id="educationDescription" name="description" required></textarea></div>
+<button type="submit" class="btn primary">Add Education</button>
+<p id="educationStatus" role="status"></p>
+</form>
+<h3>My Education</h3>
+<div id="adminEducationList" class="project-grid"></div>
+</section>
+
+<section class="section">
+<h2>Certificate Management</h2>
+<form id="certificateForm" class="contact-form">
+<div><label for="certificateTitle">Certificate Title</label><input type="text" id="certificateTitle" name="title" required></div>
+<div><label for="certificateIssuer">Certificate Issuer</label><input type="text" id="certificateIssuer" name="issuer" required></div>
+<div><label for="certificateFile">Certificate URL (Optional)</label><input type="url" id="certificateFile" name="file"></div>
+<button type="submit" class="btn primary">Add Certificate</button>
+<p id="certificateStatus" role="status"></p>
+</form>
+<h3>My Certificates</h3>
+<div id="adminCertificatesList" class="certificate-grid"></div>
+</section>
+
+<section class="section">
+<h2>Achievements Management</h2>
+<form id="achievementForm" class="contact-form">
+<div><label for="achievementTitle">Achievement Title</label><input type="text" id="achievementTitle" name="title" required></div>
+<div><label for="achievementDescription">Description</label><textarea id="achievementDescription" name="description" required></textarea></div>
+<button type="submit" class="btn primary">Add Achievement</button>
+<p id="achievementStatus" role="status"></p>
+</form>
+<h3>My Achievements</h3>
+<div id="adminAchievementsList" class="project-grid"></div>
+</section>
+
+<section class="section">
+<h2>Project Management</h2>
+<form id="projectForm" class="contact-form">
+<div><label for="projectTitle">Project Title</label><input id="projectTitle" name="title" required></div>
+<div><label for="projectCategory">Category</label><input id="projectCategory" name="category" required></div>
+<div><label for="projectDescription">Description</label><textarea id="projectDescription" name="description" required></textarea></div>
+<div><label for="projectTechnology">Technologies (comma separated)</label><input id="projectTechnology" name="technology" placeholder="Python, HTML, CSS" required></div>
+<button type="submit" class="btn primary">Add Project</button>
+<p id="projectStatus" role="status"></p>
+</form>
+<h3>My Projects</h3>
+<div id="projectList" class="project-grid"></div>
+</section>
+
+<section class="section">
+<h2>Contact Messages</h2>
+<div id="messageList" class="certificate-grid"></div>
+</section>
+
+<button id="logoutBtn" class="btn primary" type="button">Logout</button>
+<p id="status" role="status"></p>
+
+</main>
+
+<script>
+const API="http://127.0.0.1:5000";
+
+function byId(id){
+return document.getElementById(id);
+}
+
+async function apiRequest(path,options={}){
+const response=await fetch(API+path,{
+...options,
+credentials:"include",
+headers:{
+...(options.headers||{})
+}
+});
+const result=await response.json();
+if(!response.ok)throw new Error(result.message||"Request failed.");
+return result;
+}
+
+async function loadProfile(){
+try{
+const profile=await apiRequest("/api/profile");
+const fields=["name","title","tagline","intro","about","email","github","linkedin"];
+fields.forEach(function(field){
+byId("profile"+field.charAt(0).toUpperCase()+field.slice(1)).value=profile[field]||"";
+});
+}catch(error){
+byId("profileStatus").textContent=error.message;
+}
+}
+
+byId("profileForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const form=event.currentTarget;
+const profile={};
+["name","title","tagline","intro","about","email","github","linkedin"].forEach(function(field){
+profile[field]=form.elements[field].value.trim();
+});
+try{
+await apiRequest("/api/profile/update",{
+method:"PUT",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(profile)
+});
+byId("profileStatus").textContent="Profile updated successfully!";
+}catch(error){
+byId("profileStatus").textContent=error.message;
+}
+});
+
+async function loadAdminSkills(){
+try{
+const skills=await apiRequest("/api/skills");
+byId("skillCount").textContent=skills.length;
+const container=byId("adminSkillsList");
+container.replaceChildren();
+if(!skills.length)container.textContent="No skills added yet.";
+skills.forEach(function(skill){
+const card=document.createElement("article");
+card.className="skill-card";
+const name=document.createElement("h3");
+name.textContent=skill.name;
+const category=document.createElement("p");
+category.textContent=skill.category;
+card.append(name,category);
+container.append(card);
+});
+}catch(error){
+byId("skillStatus").textContent=error.message;
+}
+}
+
+byId("skillForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const form=event.currentTarget;
+try{
+await apiRequest("/api/skills/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name:form.elements.name.value.trim(),
+category:form.elements.category.value
+})
+});
+byId("skillStatus").textContent="Skill added successfully!";
+form.reset();
+await loadAdminSkills();
+}catch(error){
+byId("skillStatus").textContent=error.message;
+}
+});
+
+async function loadAdminEducation(){
+try{
+const education=await apiRequest("/api/education");
+const container=byId("adminEducationList");
+container.replaceChildren();
+if(!education.length)container.textContent="No education details added yet.";
+education.forEach(function(item){
+const card=document.createElement("article");
+card.className="project-card";
+[item.degree,item.institution,item.period,item.description].forEach(function(value,index){
+const element=document.createElement(index===0?"h3":"p");
+element.textContent=value||"";
+card.append(element);
+});
+container.append(card);
+});
+}catch(error){
+byId("educationStatus").textContent=error.message;
+}
+}
+
+byId("educationForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const form=event.currentTarget;
+try{
+await apiRequest("/api/education/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+degree:form.elements.degree.value.trim(),
+institution:form.elements.institution.value.trim(),
+period:form.elements.period.value.trim(),
+description:form.elements.description.value.trim()
+})
+});
+byId("educationStatus").textContent="Education added successfully!";
+form.reset();
+await loadAdminEducation();
+}catch(error){
+byId("educationStatus").textContent=error.message;
+}
+});
+
+async function loadAdminCertificates(){
+try{
+const certificates=await apiRequest("/api/certificates");
+byId("certificateCount").textContent=certificates.length;
+const container=byId("adminCertificatesList");
+container.replaceChildren();
+if(!certificates.length)container.textContent="No certificates added yet.";
+certificates.forEach(function(item){
+const card=document.createElement("article");
+card.className="certificate-card";
+const title=document.createElement("h3");
+title.textContent=item.title;
+const issuer=document.createElement("p");
+issuer.textContent="Issued by: "+item.issuer;
+card.append(title,issuer);
+if(item.file){
+const link=document.createElement("a");
+link.textContent="View Certificate";
+link.href=item.file;
+link.target="_blank";
+link.rel="noopener noreferrer";
+card.append(link);
+}
+container.append(card);
+});
+}catch(error){
+byId("certificateStatus").textContent=error.message;
+}
+}
+
+byId("certificateForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const form=event.currentTarget;
+try{
+await apiRequest("/api/certificates/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+title:form.elements.title.value.trim(),
+issuer:form.elements.issuer.value.trim(),
+file:form.elements.file.value.trim()
+})
+});
+byId("certificateStatus").textContent="Certificate added successfully!";
+form.reset();
+await loadAdminCertificates();
+}catch(error){
+byId("certificateStatus").textContent=error.message;
+}
+});
+
+async function loadAdminAchievements(){
+try{
+const achievements=await apiRequest("/api/achievements");
+byId("achievementCount").textContent=achievements.length;
+const container=byId("adminAchievementsList");
+container.replaceChildren();
+if(!achievements.length)container.textContent="No achievements added yet.";
+achievements.forEach(function(item){
+const card=document.createElement("article");
+card.className="project-card";
+const title=document.createElement("h3");
+title.textContent=item.title;
+const description=document.createElement("p");
+description.textContent=item.description;
+card.append(title,description);
+container.append(card);
+});
+}catch(error){
+byId("achievementStatus").textContent=error.message;
+}
+}
+
+byId("achievementForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const form=event.currentTarget;
+try{
+await apiRequest("/api/achievements/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+title:form.elements.title.value.trim(),
+description:form.elements.description.value.trim()
+})
+});
+byId("achievementStatus").textContent="Achievement added successfully!";
+form.reset();
+await loadAdminAchievements();
+}catch(error){
+byId("achievementStatus").textContent=error.message;
+}
+});
+
+async function loadDashboard(){
+try{
+const [projects,messages]=await Promise.all([
+apiRequest("/api/projects"),
+apiRequest("/api/admin/messages")
+]);
+
+byId("projectCount").textContent=projects.length;
+byId("messageCount").textContent=messages.length;
+
+const projectList=byId("projectList");
+projectList.replaceChildren();
+
+if(!projects.length)projectList.textContent="No projects added yet.";
+
+projects.forEach(function(project){
+const card=document.createElement("article");
+card.className="project-card";
+
+const title=document.createElement("h3");
+title.textContent=project.title;
+
+const category=document.createElement("p");
+category.textContent=project.category;
+
+const description=document.createElement("p");
+description.textContent=project.description;
+
+const technology=document.createElement("p");
+technology.textContent="Technologies: "+(project.technology||[]).join(", ");
+
+const editButton=document.createElement("button");
+editButton.type="button";
+editButton.className="btn";
+editButton.textContent="Edit Project";
+
+editButton.addEventListener("click",async function(){
+const newTitle=prompt("Enter project title:",project.title);
+if(newTitle===null)return;
+const newCategory=prompt("Enter project category:",project.category);
+if(newCategory===null)return;
+const newDescription=prompt("Enter project description:",project.description);
+if(newDescription===null)return;
+const newTechnology=prompt("Enter technologies separated by commas:",(project.technology||[]).join(","));
+if(newTechnology===null)return;
+
+try{
+await apiRequest("/api/projects/update/"+encodeURIComponent(project._id),{
+method:"PUT",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+title:newTitle.trim(),
+category:newCategory.trim(),
+description:newDescription.trim(),
+technology:newTechnology.split(",").map(item=>item.trim()).filter(Boolean)
+})
+});
+byId("status").textContent="Project updated successfully!";
+await loadDashboard();
+}catch(error){
+byId("status").textContent=error.message;
+}
+});
+
+const deleteButton=document.createElement("button");
+deleteButton.type="button";
+deleteButton.className="btn";
+deleteButton.textContent="Delete Project";
+
+deleteButton.addEventListener("click",async function(){
+if(!confirm("Are you sure you want to delete this project?"))return;
+try{
+await apiRequest("/api/projects/delete/"+encodeURIComponent(project._id),{
+method:"DELETE"
+});
+byId("status").textContent="Project deleted successfully!";
+await loadDashboard();
+}catch(error){
+byId("status").textContent=error.message;
+}
+});
+
+card.append(title,category,description,technology,editButton,deleteButton);
+projectList.append(card);
+});
+
+const messageList=byId("messageList");
+messageList.replaceChildren();
+if(!messages.length)messageList.textContent="No contact messages yet.";
+
+messages.forEach(function(message){
+const card=document.createElement("article");
+card.className="certificate-card";
+const name=document.createElement("h3");
+name.textContent=message.name;
+const email=document.createElement("p");
+email.textContent=message.email;
+const content=document.createElement("p");
+content.textContent=message.message;
+card.append(name,email,content);
+messageList.append(card);
+});
+
+}catch(error){
+byId("status").textContent=error.message;
+}
+}
+
+byId("projectForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const form=event.currentTarget;
+try{
+await apiRequest("/api/projects/add",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+title:form.elements.title.value.trim(),
+category:form.elements.category.value.trim(),
+description:form.elements.description.value.trim(),
+technology:form.elements.technology.value.split(",").map(item=>item.trim()).filter(Boolean)
+})
+});
+byId("projectStatus").textContent="Project added successfully!";
+form.reset();
+await loadDashboard();
+}catch(error){
+byId("projectStatus").textContent=error.message;
+}
+});
+
+byId("logoutBtn").addEventListener("click",async function(){
+try{
+await apiRequest("/api/admin/logout",{method:"POST"});
+window.location.href="admin.html";
+}catch(error){
+byId("status").textContent=error.message;
+}
+});
+
+async function startDashboard(){
+try{
+const response=await fetch(API+"/api/admin/messages",{credentials:"include"});
+if(response.status===401){
+window.location.href="admin.html";
+return;
+}
+await Promise.all([
+loadProfile(),
+loadDashboard(),
+loadAdminSkills(),
+loadAdminEducation(),
+loadAdminCertificates(),
+loadAdminAchievements()
+]);
+}catch(error){
+byId("status").textContent=error.message;
+}
+}
+
+startDashboard();
+</script>
+</body>
+</html>
